@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>json-stream-peek | Protocol oscilloscope</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <span class="brand"><b aria-hidden="true">{~}</b> json-stream-peek</span
+        ><button id="theme">Light theme</button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Protocol oscilloscope</h1>
+          <p>Step through the wire and inspect JSON as it takes shape.</p>
+        </div>
+        <button id="liveOpen">Connect live stream</button>
+      </div>
+      <section class="scope">
+        <div class="scopeHead">
+          <h2>Packet trace</h2>
+          <div class="controls">
+            <label
+              >Source
+              <select id="source"></select></label
+            ><label id="dropLabel" hidden
+              >Drop at
+              <select id="drop">
+                <option value="number">Number</option>
+                <option value="key">Key</option>
+              </select></label
+            ><label
+              >Chunk size
+              <select id="size">
+                <option value="burst">Token bursts</option>
+                <option value="1">1 B</option>
+                <option value="4">4 B</option>
+                <option value="18">18 B</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div class="scopeBody">
+          <div class="readout">
+            <span>Chunk position</span><strong id="count"></strong
+            ><small id="extent"></small>
+          </div>
+          <div class="plot">
+            <canvas
+              id="trace"
+              aria-label="Packet boundaries and byte values around the current chunk"
+            ></canvas>
+            <div class="axis" id="axis"></div>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="buttons">
+            <button id="prev" aria-label="Prev Chunk">&#9664; Prev chunk</button
+            ><button id="play">Play</button
+            ><button id="next" aria-label="Next Chunk">
+              Next chunk &#9654;
+            </button>
+          </div>
+          <label class="scrub"
+            >Timeline
+            <input id="position" type="range" min="0" step="1" value="0"
+          /></label>
+        </div>
+      </section>
+      <div class="inspectors">
+        <section>
+          <div class="panelTitle">
+            <h2>Raw stream</h2>
+            <span id="bytes"></span>
+          </div>
+          <div class="legend">
+            <i></i> Received <i class="amber"></i> Repair suffix
+          </div>
+          <pre id="raw"></pre>
+          <details>
+            <summary>Wire packet</summary>
+            <pre id="packet"></pre>
+          </details>
+        </section>
+        <section>
+          <div class="panelTitle">
+            <h2>Parsed structure</h2>
+            <span id="status"></span>
+          </div>
+          <div class="legend">
+            <i></i> Committed <i class="amber"></i> In flight
+          </div>
+          <div id="tree"></div>
+          <div class="path">Active path <code id="path"></code></div>
+        </section>
+      </div>
+      <div class="bench">
+        <div>
+          <h2>Micro-benchmark</h2>
+          <p id="score" role="status">
+            Measure throughput and p95 latency with 64-byte chunks.
+          </p>
+        </div>
+        <button id="bench">Run benchmark</button>
+      </div>
+    </main>
+    <dialog id="live">
+      <form id="liveForm">
+        <h2>Connect live stream</h2>
+        <p>Your browser sends the key directly to the endpoint you enter.</p>
+        <label
+          >API base URL<input
+            id="endpoint"
+            type="url"
+            required
+            value="https://api.x.ai/v1" /></label
+        ><label>Model<input id="model" required value="grok-3-mini" /></label
+        ><label
+          >API key<input id="key" type="password" autocomplete="off" required
+        /></label>
+        <div class="buttons">
+          <button id="close" type="button">Cancel</button
+          ><button>Start stream</button>
+        </div>
+      </form>
+    </dialog>
+    <p id="liveStatus" role="status"></p>
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

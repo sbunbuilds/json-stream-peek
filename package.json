@@ -1,0 +1,27 @@
+{
+  "name": "json-stream-peek",
+  "version": "0.1.0",
+  "description": "Inspect partial JSON streams at byte boundaries.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sbun",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.js",
+    "bench": "node bench/run.js"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

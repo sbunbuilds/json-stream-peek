@@ -1,0 +1,396 @@
+:root {
+  color-scheme: dark;
+  --bg: #10191d;
+  --panel: #172226;
+  --plot: #0c181c;
+  --fg: #f0f4ef;
+  --muted: #a6b9ba;
+  --line: #405055;
+  --mint: #77e4c3;
+  --amber: #ffc075;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font:
+    16px "Instrument Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+:root.light {
+  color-scheme: light;
+  --bg: #eef2ef;
+  --panel: #fff;
+  --plot: #f2f8f4;
+  --fg: #15292c;
+  --muted: #43595b;
+  --line: #aec0bb;
+  --mint: #006d59;
+  --amber: #8a4900;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+main,
+.mast {
+  max-width: 1344px;
+  margin: auto;
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+.mast,
+.intro,
+.scopeHead,
+.panelTitle,
+.bench,
+.transport,
+.buttons,
+.controls,
+.axis,
+.legend,
+.path {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mast {
+  height: 64px;
+}
+.brand {
+  font: 600 16px var(--mono);
+  letter-spacing: -0.05em;
+}
+.brand b {
+  background: var(--mint);
+  color: var(--bg);
+  padding: 4px;
+  letter-spacing: -0.16em;
+  margin-right: 7px;
+}
+.intro {
+  margin: 34px 0 24px;
+}
+.intro h1 {
+  font-size: clamp(34px, 4vw, 58px);
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+  margin: 0;
+}
+p {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+button,
+select,
+input:not([type="range"]) {
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 500 13px var(--mono);
+  padding: 9px 12px;
+  min-height: 38px;
+}
+button,
+select,
+input[type="range"],
+summary {
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  border-color: var(--mint);
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.scope,
+.inspectors section,
+.bench {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  min-width: 0;
+}
+.scopeHead,
+.panelTitle,
+.transport,
+.bench {
+  padding: 14px 20px;
+}
+.scopeHead {
+  border-bottom: 1px solid var(--line);
+}
+.controls label,
+.scrub,
+.readout span,
+.axis,
+.legend,
+.panelTitle span,
+.path,
+summary {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.scopeBody {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  padding: 18px 20px;
+  gap: 20px;
+  background: var(--plot);
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+}
+.readout strong {
+  font: 54px var(--mono);
+  letter-spacing: -0.08em;
+  color: var(--mint);
+}
+.readout small {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.plot {
+  min-width: 0;
+}
+canvas {
+  width: 100%;
+  height: 104px;
+  display: block;
+}
+.axis {
+  margin-top: 6px;
+  font-size: 10px;
+}
+.transport {
+  border-top: 1px solid var(--line);
+  gap: 24px;
+}
+.buttons {
+  justify-content: flex-start;
+  gap: 6px;
+}
+#play {
+  background: var(--mint);
+  color: var(--bg);
+  min-width: 78px;
+}
+.scrub {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scrub input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--mint);
+}
+.inspectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+.inspectors section {
+  display: flex;
+  flex-direction: column;
+}
+.legend {
+  justify-content: flex-start;
+  padding: 0 20px 12px;
+  gap: 7px;
+  border-bottom: 1px solid var(--line);
+}
+i {
+  width: 7px;
+  height: 7px;
+  background: var(--mint);
+  display: inline-block;
+}
+.amber {
+  background: var(--amber);
+  margin-left: 8px;
+}
+pre,
+#tree {
+  font: 14px/1.55 var(--mono);
+  margin: 0;
+  padding: 16px 20px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+#raw,
+#tree {
+  height: 222px;
+  overflow: auto;
+  background: var(--plot);
+}
+mark {
+  background: var(--amber);
+  color: var(--bg);
+}
+#tree .row {
+  padding-left: min(calc(var(--depth) * 14px), 35%);
+  border-left: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+.key {
+  color: var(--muted);
+}
+.locked {
+  color: var(--mint);
+}
+.flight {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 9%, transparent);
+}
+details,
+.path {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 10px 20px;
+}
+.path {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.path code {
+  color: var(--amber);
+  overflow-wrap: anywhere;
+}
+details pre {
+  max-height: 140px;
+  overflow: auto;
+  padding: 8px 0;
+}
+.bench {
+  margin-bottom: 24px;
+}
+.bench p {
+  font: 12px/1.5 var(--mono);
+}
+dialog {
+  max-width: min(420px, 94vw);
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #071317cc;
+}
+dialog label {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0;
+}
+#liveStatus:empty {
+  display: none;
+}
+#liveStatus {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 4vw;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .intro,
+  .scopeHead,
+  .transport {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .intro {
+    gap: 16px;
+    margin: 22px 0;
+  }
+  .controls,
+  .scrub {
+    width: 100%;
+  }
+  .controls label {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .controls select {
+    width: 100%;
+    padding-inline: 5px;
+  }
+  .scopeBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .readout {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    border: 0;
+    gap: 8px;
+  }
+  .readout strong {
+    font-size: 32px;
+  }
+  .transport {
+    gap: 12px;
+  }
+  .inspectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .buttons button {
+    padding-inline: 8px;
+  }
+  .bench {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .scopeHead,
+  .scopeBody,
+  .transport,
+  .panelTitle,
+  .bench {
+    padding: 14px;
+  }
+  .legend {
+    padding-inline: 14px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+#raw del {
+  color: var(--muted);
+  text-decoration-style: dotted;
+}
